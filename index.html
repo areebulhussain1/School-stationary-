@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyStationery | School Essentials</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #38bdf8;
+    --dark-blue: #0284c7;
+    --light-blue: #e0f5ff;
+    --text: #183b56;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7fcff;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.95);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--dark-blue);
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--dark-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(2,132,199,.25);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    padding: 140px 8% 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(135deg,#e0f5ff,#f8fdff);
+}
+
+.hero-content {
+    max-width: 550px;
+    animation: slideLeft 1s ease;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px,5vw,65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: var(--dark-blue);
+}
+
+.hero-content p {
+    color: #607d91;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 45%;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 30px;
+    object-fit: cover;
+    box-shadow: 0 20px 50px rgba(2,132,199,.15);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-title h2 span {
+    color: var(--dark-blue);
+}
+
+.section-title p {
+    color: #78909c;
+}
+
+/* PRODUCTS */
+
+.products {
+    background: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: #f5fbff;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    transition: .4s ease;
+    border: 1px solid #e5f4fc;
+}
+
+.product-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 35px rgba(2,132,199,.15);
+    background: white;
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+.product-card h3 {
+    margin: 18px 0 8px;
+    font-size: 19px;
+}
+
+.product-card p {
+    color: #78909c;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: var(--light-blue);
+}
+
+.about img {
+    width: 45%;
+    border-radius: 25px;
+    transition: .4s;
+}
+
+.about img:hover {
+    transform: scale(1.03);
+}
+
+.about-content h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #607d91;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* FEATURES */
+
+.features {
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 25px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 20px;
+    background: #f0faff;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    background: var(--light-blue);
+    box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+
+.feature-card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #78909c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: linear-gradient(135deg,#38bdf8,#0284c7);
+    color: white;
+    border-radius: 30px;
+    margin: 50px 8%;
+    padding: 65px 20px;
+}
+
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    margin-bottom: 25px;
+}
+
+.contact .btn {
+    background: white;
+    color: var(--dark-blue);
+}
+
+.contact .btn:hover {
+    background: #e0f5ff;
+}
+
+/* FOOTER */
+
+footer {
+    background: #12334b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: all .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 10px 15px rgba(0,0,0,.05);
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    header .btn {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about img {
+        width: 100%;
+    }
+}
+
+@media(max-width:500px) {
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .section-title h2,
+    .about-content h2 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">Sky<span>Stationery.</span></div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#products">Collection</a>
+        <a href="#about">About</a>
+        <a href="#features">Why Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#products" class="btn">Shop Now</a>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Make Every School Day <span>Special!</span></h1>
+
+        <p>
+            Discover beautiful, colorful and high-quality school
+            stationery. Everything students need to learn, create
+            and achieve more!
+        </p>
+
+        <a href="#products" class="btn">Explore Collection →</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900"
+        alt="School stationery and notebook">
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+    <div class="section-title reveal">
+        <h2>Our <span>Collection</span></h2>
+        <p>Everything you need for a perfect school year.</p>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=500" alt="Colorful notebooks">
+            <h3>Notebooks</h3>
+            <p>Creative notebooks for everyday learning.</p>
+            <div class="price">Rs. 250</div>
+            <a href="#contact" class="btn">Order Now</a>
+        </div>
+
+        <div class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500" alt="Art supplies">
+            <h3>Art Supplies</h3>
+            <p>Bring your imagination to life.</p>
+            <div class="price">Rs. 450</div>
+            <a href="#contact" class="btn">Order Now</a>
+        </div>
+
+        <div class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=500" alt="Pens and pencils">
+            <h3>Pens & Pencils</h3>
+            <p>Smooth writing for every student.</p>
+            <div class="price">Rs. 150</div>
+            <a href="#contact" class="btn">Order Now</a>
+        </div>
+
+        <div class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500" alt="School bag">
+            <h3>School Bags</h3>
+            <p>Stylish and practical bags for school.</p>
+            <div class="price">Rs. 1,200</div>
+            <a href="#contact" class="btn">Order Now</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <img class="reveal"
+    src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900"
+    alt="Students studying">
+
+    <div class="about-content reveal">
+        <h2>Everything Students Need in One Place</h2>
+
+        <p>
+            At SkyStationery, we believe that every great idea
+            starts with the right tools. Our collection brings
+            together quality, creativity and affordability.
+        </p>
+
+        <p>
+            From notebooks and pencils to colorful art supplies,
+            we make preparing for school easy and exciting.
+        </p>
+
+        <a href="#products" class="btn">Discover More</a>
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="section-title reveal">
+        <h2>Why Choose <span>Us?</span></h2>
+        <p>Making stationery shopping simple and enjoyable.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card reveal">
+            <div class="icon">📚</div>
+            <h3>Quality Products</h3>
+            <p>Carefully selected stationery for everyday school use.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="icon">💙</div>
+            <h3>Affordable Prices</h3>
+            <p>Great stationery at student-friendly prices.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Convenient delivery right to your doorstep.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="icon">⭐</div>
+            <h3>Great Support</h3>
+            <p>Friendly assistance whenever you need it.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<div class="contact reveal" id="contact">
+
+    <h2>Ready for a Fresh School Start?</h2>
+
+    <p>
+        Find your favorite stationery and make learning more colorful!
+    </p>
+
+    <a href="mailto:hello@example.com" class="btn">
+        Contact Us →
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 <span>SkyStationery</span>. All Rights Reserved.</p>
+    <p>Made with 💙 for Every Student</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+// Close mobile menu after clicking a link
+
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("show");
+    });
+});
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
